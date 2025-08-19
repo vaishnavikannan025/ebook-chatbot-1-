@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deforestation eBook Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f4f8; }
+        #chatbox { width: 60%; margin: auto; background: white; padding: 20px; border-radius: 10px; height: 400px; overflow-y: auto; }
+        .user { color: blue; font-weight: bold; }
+        .bot { color: green; }
+        #inputBox { text-align: center; margin-top: 20px; }
+        input { width: 60%; padding: 10px; font-size: 14px; }
+        button { padding: 10px 15px; font-size: 14px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">📘 Deforestation eBook Chatbot</h2>
+    <div id="chatbox"></div>
+
+    <div id="inputBox">
+        <input type="text" id="userInput" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            let input = document.getElementById("userInput");
+            let message = input.value;
+            if (!message) return;
+
+            let chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML += `<p class='user'>You: ${message}</p>`;
+
+            let response = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ query: message })
+            });
+
+            let data = await response.json();
+            chatbox.innerHTML += `<p class='bot'>Bot: ${data.response}</p>`;
+            input.value = "";
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
